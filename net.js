@@ -19,6 +19,7 @@
   let LINK = 130;      // радиус соединения
   const MOUSE_R = 160; // радиус реакции на мышь
   let lastFrame = 0;
+  let running = false;
 
   function checkSmall() {
     return window.matchMedia("(max-width: 860px)").matches ||
@@ -27,8 +28,9 @@
 
   function resize() {
     isSmall = checkSmall();
+    if (isSmall) { running = false; return; }
 
-    dpr = isSmall ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = window.innerWidth;
     h = window.innerHeight;
     canvas.width = Math.floor(w * dpr);
@@ -37,10 +39,11 @@
     canvas.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    LINK = isSmall ? 110 : 130;
+    LINK = 130;
     build();
 
     if (reduce) draw();
+    else start();
   }
 
   function build() {
@@ -103,8 +106,14 @@
     }
   }
 
+  function start() {
+    if (running || reduce || isSmall) return;
+    running = true;
+    requestAnimationFrame(step);
+  }
+
   function step(now) {
-    if (reduce) return;
+    if (reduce || isSmall) { running = false; return; }
     now = now || performance.now();
 
     // на мобильных 30 fps
@@ -139,5 +148,4 @@
   }
 
   resize();
-  if (!reduce) requestAnimationFrame(step);
 })();
