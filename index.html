@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кибербезопасность для школьников - проект 10 «А»</title>
+<meta name="description" content="Образовательный сайт по кибербезопасности для школьников: фишинг, пароли, соцсети, утечки данных и простые правила защиты.">
+<meta property="og:title" content="Кибербезопасность для школьников">
+<meta property="og:description" content="Какие угрозы есть в интернете и как от них защититься - просто и по делу.">
+<meta property="og:image" content="images/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#home">Перейти к содержанию</a>
+
+<div class="bg-glow" aria-hidden="true">
+  <span class="glow glow-1"></span>
+  <span class="glow glow-2"></span>
+  <span class="glow glow-3"></span>
+</div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<canvas id="bgNet" aria-hidden="true"></canvas>
+<div class="bg-noise" aria-hidden="true"></div>
+<div class="bg-rings" aria-hidden="true">
+  <span></span><span></span><span></span><span></span>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#home" class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </svg>
+    <span>Кибер<em>Безопасность</em></span>
+  </a>
+
+  <nav class="links" id="links">
+    <a href="#home" class="active">Главная</a>
+    <a href="#threats">Угрозы</a>
+    <a href="#protection">Защита</a>
+    <a href="#hygiene">Кибергигиена</a>
+    <a href="#about">О проекте</a>
+    <a href="#faq">Частые вопросы</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main>
+
+  <!-- ================= ГЛАВНАЯ ================= -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="badge reveal">
+          <span class="pulse"></span>
+          Учебный проект · 10 «А» · Школа №30
+        </div>
+
+        <h1 class="reveal">
+          Кибербезопасность -<br>
+          <span class="grad">просто и по делу</span>
+        </h1>
+
+        <p class="lead reveal">
+          Сайт для школьников: какие угрозы поджидают в сети и как от них
+          защититься. Без занудства, сложных терминов и «взрослых» лекций.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#threats" class="btn btn-primary">
+            Разобрать угрозы
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#protection" class="btn btn-ghost">
+            Проверить защиту
+          </a>
+        </div>
+
+        <div class="quickstart reveal">
+          <a href="#threats" class="qs-card">
+            <span class="qs-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </span>
+            <b>Угрозы</b>
+            <span>6 реальных сценариев</span>
+          </a>
+          <a href="#protection" class="qs-card">
+            <span class="qs-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <b>Защита</b>
+            <span>чек-лист из 10 шагов</span>
+          </a>
+          <a href="#hygiene" class="qs-card">
+            <span class="qs-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+            </span>
+            <b>Кибергигиена</b>
+            <span>привычки на каждый день</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="visual-frame">
+          <img src="images/hero.jpg" alt="Кибербезопасность" loading="eager">
+          <div class="visual-overlay"></div>
+          <div class="visual-scan"></div>
+        </div>
+        <div class="chip chip-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 8.3-8.3"/><path d="m17 6 3 3"/><path d="m14 9 2 2"/></svg>
+          Пароли
+        </div>
+        <div class="chip chip-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/><path d="M12 12v5"/></svg>
+          Фишинг
+        </div>
+        <div class="chip chip-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          Защита
+        </div>
+      </div>
+    </div>
+
+    <a href="#threats" class="scroll-hint" aria-label="Вниз">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ================= БЕГУЩАЯ СТРОКА ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span>КИБЕРБЕЗОПАСНОСТЬ</span><i>•</i>
+        <span>ПАРОЛИ</span><i>•</i>
+        <span>ФИШИНГ</span><i>•</i>
+        <span>ЗАЩИТА</span><i>•</i>
+        <span>ПРИВАТНОСТЬ</span><i>•</i>
+        <span>ОБНОВЛЕНИЯ</span><i>•</i>
+      </div>
+      <div class="marquee__group">
+        <span>КИБЕРБЕЗОПАСНОСТЬ</span><i>•</i>
+        <span>ПАРОЛИ</span><i>•</i>
+        <span>ФИШИНГ</span><i>•</i>
+        <span>ЗАЩИТА</span><i>•</i>
+        <span>ПРИВАТНОСТЬ</span><i>•</i>
+        <span>ОБНОВЛЕНИЯ</span><i>•</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= УГРОЗЫ ================= -->
+  <section id="threats" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>С чем можно столкнуться</h2>
+        <p>Шесть самых частых сценариев - и все они реальны.</p>
+      </div>
+
+      <div class="threat-grid">
+        <article class="threat-card reveal">
+          <div class="thumb"><img src="images/phishing.jpg" alt="Фишинг" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">Фишинг</span>
+            <h3>Поддельные сайты</h3>
+            <p>Мошенники копируют страницы банков и сервисов, чтобы выманить логин и пароль.</p>
+          </div>
+        </article>
+
+        <article class="threat-card reveal">
+          <div class="thumb"><img src="images/virus.jpg" alt="Вирусы" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">Вирусы</span>
+            <h3>Вредоносные файлы</h3>
+            <p>Попадают через скачанные программы, «взломанные» игры и странные вложения.</p>
+          </div>
+        </article>
+
+        <article class="threat-card reveal">
+          <div class="thumb"><img src="images/password.jpg" alt="Пароли" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">Пароли</span>
+            <h3>Слабые и одинаковые</h3>
+            <p>«123456» взламывается мгновенно, а один пароль на всё - это ключ ко всем аккаунтам.</p>
+          </div>
+        </article>
+
+        <article class="threat-card reveal">
+          <div class="thumb"><img src="images/social.jpg" alt="Соцсети" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">Соцсети</span>
+            <h3>Мошенничество в переписке</h3>
+            <p>Незнакомец может выдавать себя за друга и просить деньги или данные.</p>
+          </div>
+        </article>
+
+        <article class="threat-card reveal">
+          <div class="thumb"><img src="images/leak.jpg" alt="Утечка данных" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">Утечки</span>
+            <h3>Данные в открытом доступе</h3>
+            <p>Если сервис взломали - логины и пароли могут оказаться в сети.</p>
+          </div>
+        </article>
+
+        <article class="threat-card reveal">
+          <div class="thumb"><img src="images/pressure.jpg" alt="Давление на эмоции" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">Инженерия</span>
+            <h3>Давление на эмоции</h3>
+            <p>Звонки «из банка», «мама, я попал в беду», «срочно перейди по ссылке».</p>
+          </div>
+        </article>
+
+        <article class="threat-card reveal">
+          <div class="thumb"><img src="images/deepfake.jpg" alt="Дипфейки" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">ИИ · дипфейк</span>
+            <h3>Поддельное видео и голос</h3>
+            <p>ИИ может «надеть» чужое лицо или скопировать голос. Видео с «другом» может быть фальшивкой.</p>
+          </div>
+        </article>
+
+        <article class="threat-card reveal">
+          <div class="thumb"><img src="images/voice.jpg" alt="Голосовые клоны" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">ИИ · голос</span>
+            <h3>«Мама, я попал в беду»</h3>
+            <p>Голосовые клоны копируют интонации близких. Всегда перезванивай сам и задавай контрольный вопрос.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФАКТ 1 ================= -->
+  <section class="fact-band" aria-label="Факт">
+    <div class="fact-band__inner reveal">
+      <div class="fact-num">74%</div>
+      <p class="fact-text">взломов связаны с человеческим фактором - не с хакерскими программами, а с ошибками людей.</p>
+      <span class="fact-source">Verizon DBIR, 2023</span>
+    </div>
+  </section>
+
+  <!-- ================= ЗАЩИТА ================= -->
+  <section id="protection" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>10 шагов, которые реально работают</h2>
+        <p>Десять привычек, которые действительно защищают.</p>
+      </div>
+
+      <div class="protect-grid">
+        <div class="checklist-card reveal">
+          <ul class="checklist" id="checklist">
+            <li><span>Пароли - минимум 12 символов</span></li>
+            <li><span>Свой пароль на каждый сайт</span></li>
+            <li><span>Включена двухфакторная аутентификация</span></li>
+            <li><span>Не перехожу по ссылкам из подозрительных сообщений</span></li>
+            <li><span>Скачиваю только с официальных сайтов</span></li>
+            <li><span>Обновляю систему и приложения</span></li>
+            <li><span>Не ввожу данные на незнакомых сайтах</span></li>
+            <li><span>Есть антивирус и регулярная проверка</span></li>
+            <li><span>Не публикую личное в открытом доступе</span></li>
+            <li><span>Сомневаюсь - не рискую и проверяю</span></li>
+          </ul>
+        </div>
+
+        <aside class="protect-side">
+          <div class="glass-card reveal">
+            <img src="images/stop.jpg" alt="Правило трёх Н" loading="lazy">
+            <h3>Правило трёх «Н»</h3>
+            <p><b>Не</b> переходи, <b>не</b> вводи, <b>не</b> верь на слово. Если что-то торопит - это повод остановиться.</p>
+          </div>
+          <div class="glass-card accent reveal">
+            <h3>Проверка за 5 секунд</h3>
+            <p>Посмотри на адрес сайта. Одна лишняя буква или другой домен - уже повод закрыть страницу.</p>
+          </div>
+          <div class="glass-card accent reveal">
+            <h3>Кодовое слово против ИИ</h3>
+            <p>Если звонят «от имени родителей» голосом, который узнаёшь, - спроси <b>кодовое слово</b>. Договорись о нём заранее: поддельный голос его не знает.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФАКТ 2 ================= -->
+  <section class="fact-band" aria-label="Факт">
+    <div class="fact-band__inner reveal">
+      <div class="fact-num">99,9%</div>
+      <p class="fact-text">настолько снижается риск взлома аккаунта, если включить двухфакторную аутентификацию.</p>
+      <span class="fact-source">Microsoft</span>
+    </div>
+  </section>
+
+  <!-- ================= КИБЕРГИГИЕНА ================= -->
+  <section id="hygiene" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Привычки, как чистка зубов</h2>
+        <p>Только для цифровой жизни - и по расписанию.</p>
+      </div>
+
+      <div class="hygiene-grid">
+        <div class="hygiene-card reveal">
+          <div class="hygiene-top"><span class="day">Каждый день</span><span class="num">01</span></div>
+          <ul>
+            <li>Проверяй обновления</li>
+            <li>Не переходи по странным ссылкам</li>
+            <li>Разные пароли для разных сервисов</li>
+            <li>Не вводи данные на незнакомых сайтах</li>
+          </ul>
+        </div>
+
+        <div class="hygiene-card reveal">
+          <div class="hygiene-top"><span class="day">Каждую неделю</span><span class="num">02</span></div>
+          <ul>
+            <li>Проверь, не было ли утечек</li>
+            <li>Очисти кэш и временные файлы</li>
+            <li>Посмотри подозрительные входы в аккаунты</li>
+          </ul>
+        </div>
+
+        <div class="hygiene-card reveal">
+          <div class="hygiene-top"><span class="day">Раз в месяц</span><span class="num">03</span></div>
+          <ul>
+            <li>Смени пароли на важных сервисах</li>
+            <li>Прогони антивирус</li>
+            <li>Удали ненужные приложения</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wide-visual reveal">
+        <img src="images/matrix2.jpg" alt="Код" loading="lazy">
+        <div class="wide-overlay">
+          <h3>Безопасность - это не паранойя, а привычка</h3>
+          <p>Маленькие действия каждый день защищают лучше, чем один «супер-антивирус».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФАКТ 3 ================= -->
+  <section class="fact-band" aria-label="Факт">
+    <div class="fact-band__inner reveal">
+      <div class="fact-num">60%</div>
+      <p class="fact-text">людей используют один и тот же пароль на нескольких сайтах - и одна утечка открывает все аккаунты сразу.</p>
+      <span class="fact-source">Google, исследование паролей</span>
+    </div>
+  </section>
+
+  <!-- ================= О ПРОЕКТЕ ================= -->
+  <section id="about" class="section">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2 class="reveal">Зачем этот сайт</h2>
+        <p class="reveal">
+          Это учебный проект ученика 10 «А» класса школы №30. Его цель - помочь
+          школьникам разобраться в основах кибербезопасности и научиться защищать
+          свои данные в интернете.
+        </p>
+        <p class="reveal">
+          Многие проводят в сети по несколько часов в день, но не все знают,
+          как защитить аккаунты, пароли и личные данные. Сайт объясняет это
+          простым языком - без сложных терминов.
+        </p>
+
+        <div class="about-list reveal">
+          <div><b>Угрозы</b><span>что бывает и как это выглядит</span></div>
+          <div><b>Защита</b><span>10 шагов, которые работают</span></div>
+          <div><b>Кибергигиена</b><span>привычки на день, неделю, месяц</span></div>
+          <div><b>Частые вопросы</b><span>короткие ответы на важное</span></div>
+        </div>
+
+        <div class="author-card reveal">
+          <div class="avatar">К</div>
+          <div>
+            <b>Кирилл Г.</b>
+            <span>10 «А» класс · школа №30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal">
+        <img src="images/study.jpg" alt="Обучение" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФАКТ 5 ================= -->
+  <section class="fact-band" aria-label="Факт">
+    <div class="fact-band__inner reveal">
+      <div class="fact-num">39 сек</div>
+      <p class="fact-text">в среднем столько проходит между кибератаками в мире - защита должна быть привычкой, а не разовым действием.</p>
+      <span class="fact-source">University of Maryland</span>
+    </div>
+  </section>
+
+  <!-- ================= ЧАСТЫЕ ВОПРОСЫ ================= -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Коротко о важном</h2>
+        <p>Ответы на то, что спрашивают чаще всего.</p>
+      </div>
+
+      <div class="faq-layout">
+        <div class="faq-list" id="faqList">
+          <details class="faq-item reveal">
+            <summary>Что делать, если взломали аккаунт?</summary>
+            <div class="faq-body">Сразу смени пароль. Если можно - включи двухфакторную аутентификацию. Проверь, не привязаны ли чужие устройства или номера. Если не получается вернуть доступ - обратись в поддержку сервиса.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Как понять, что сайт поддельный?</summary>
+            <div class="faq-body">Посмотри на адресную строку: странный домен или лишние символы - повод насторожиться. Проверь контакты и политику конфиденциальности. Не вводи данные, если что-то смущает.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Можно ли использовать один пароль везде?</summary>
+            <div class="faq-body">Нет. Если один сайт взломают, злоумышленники получат доступ ко всем аккаунтам. Лучше - менеджер паролей и разные пароли для каждого сервиса.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Что такое двухфакторная аутентификация?</summary>
+            <div class="faq-body">Это второй уровень защиты: помимо пароля нужно подтвердить вход кодом из SMS, приложения или письма. Даже если пароль украдут - без второго фактора войти не получится.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Как защитить данные в соцсетях?</summary>
+            <div class="faq-body">Не публикуй адрес, номер телефона и школу. Настрой приватность так, чтобы посты видели только друзья. Не принимай заявки от незнакомцев.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Пришло подозрительное сообщение - что делать?</summary>
+            <div class="faq-body">Не переходи по ссылкам и не отвечай. Если пишет друг - свяжись с ним другим способом и уточни. Если незнакомец - заблокируй и пожалуйся.</div>
+          </details>
+        </div>
+
+        <div class="faq-visual reveal">
+          <img src="images/faq.jpg" alt="Вопросы" loading="lazy">
+          <div class="faq-note">
+            <b>Не нашёл ответ?</b>
+            <span>Напиши через форму ниже - разберёмся.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФАКТ 4 ================= -->
+  <section class="fact-band" aria-label="Факт">
+    <div class="fact-band__inner reveal">
+      <div class="fact-num">1 из 3</div>
+      <p class="fact-text">подростков хотя бы раз сталкивался с травлей или угрозами в интернете.</p>
+      <span class="fact-source">ЮНИСЕФ</span>
+    </div>
+  </section>
+
+  <!-- ================= КОНТАКТЫ ================= -->
+  <section id="contact" class="section">
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <h2 class="reveal">Есть идея или вопрос?</h2>
+        <p class="reveal">
+          Если ты нашёл ошибку, хочешь предложить тему или просто сказать
+          «спасибо» - напиши. Сообщение откроется в твоём почтовом клиенте.
+        </p>
+
+        <div class="contact-points reveal">
+          <div><span class="dot"></span>Предложения по разделам</div>
+          <div><span class="dot"></span>Замечания и ошибки</div>
+          <div><span class="dot"></span>Вопросы по теме</div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label for="cname">Ваше имя</label>
+          <input id="cname" name="name" type="text" placeholder="Введите имя" required>
+        </div>
+        <div class="field">
+          <label for="cemail">Email</label>
+          <input id="cemail" name="email" type="email" placeholder="example@mail.com" required>
+        </div>
+        <div class="field">
+          <label for="cmsg">Сообщение</label>
+          <textarea id="cmsg" name="message" placeholder="Ваше сообщение..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full">
+          Отправить сообщение
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+        <p class="form-hint" id="formHint"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>КиберБезопасность для школьников</span>
+    </div>
+    <p>© 2026 · Учебный проект · Кирилл Г., 10 «А»</p>
+    <div class="footer-links">
+      <button class="credits-link" id="creditsBtn">Источники изображений</button>
+      <button class="credits-link" id="privacyBtn">Политика конфиденциальности</button>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх" title="Наверх">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<div class="modal" id="creditsModal" role="dialog" aria-modal="true" aria-labelledby="creditsTitle" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" id="creditsClose" aria-label="Закрыть">&times;</button>
+    <h3 id="creditsTitle">Источники изображений</h3>
+    <p class="modal-sub">Фотографии распространяются по свободным лицензиям (Openverse / Wikimedia Commons).</p>
+    <ul id="creditsList" class="credits-list"></ul>
+  </div>
+</div>
+
+<div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" id="privacyClose" aria-label="Закрыть">&times;</button>
+    <h3 id="privacyTitle">Политика конфиденциальности</h3>
+    <p class="modal-sub">Коротко и по-честному.</p>
+    <div class="privacy-text">
+      <p>Сайт создан в образовательных целях для школьного сообщества и не собирает персональные данные посетителей: нет счётчиков, трекеров и cookie для слежки.</p>
+      <p>Форма обратной связи отправляет сообщение через сервис Formspree. Введённые данные (имя, email, текст) используются только для ответа на ваше обращение и не публикуются на сайте.</p>
+      <p>Данные, которые вы вводите в форму, не сохраняются на сайте и не передаются третьим лицам.</p>
+      <p>Для защиты личных данных учащихся фамилии в открытом доступе сокращены до первой буквы.</p>
+      <p>Если вы ученик или родитель и хотите удалить какую-либо информацию - напишите через раздел «Контакты», и мы это сделаем.</p>
+    </div>
+  </div>
+</div>
+
+<script src="net.js"></script>
+<script src="credits-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
